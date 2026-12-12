@@ -15,3 +15,4 @@ AI_LEADERS = ["NVDA", "MSFT", "GOOGL", "AMD", "AVGO"]
 
 # Model configuration
 TRAIN_RATIO = 0.8
+SP500_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
