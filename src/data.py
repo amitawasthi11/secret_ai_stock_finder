@@ -331,3 +331,34 @@ def refresh_india():
         archive.writestr("prices.csv", panel.to_csv(index_label="Date"))
         archive.writestr("metadata.csv", meta.to_csv())
     tmp.replace(DATA_DIR/"india.zip")
+
+def fetch_nifty500_metadata() -> pd.DataFrame:
+    """Fetch NIFTY 500 company information."""
+
+    from .config import NIFTY_URLS
+
+    headers = {
+        "User-Agent": "Mozilla/5.0"
+    }
+
+    for url in NIFTY_URLS:
+
+        try:
+            response = requests.get(
+                url,
+                headers=headers,
+                timeout=20
+            )
+
+            response.raise_for_status()
+
+            companies = pd.read_csv(
+                StringIO(response.text)
+            )
+
+            return companies
+
+        except requests.RequestException as error:
+            print("Download failed:", error)
+
+    raise ValueError("Unable to download NIFTY 500 data.")
