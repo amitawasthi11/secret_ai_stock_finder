@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from .data import DATA_DIR
+from .config import RESULTS_DIR
 
 LEADERS = ["NVDA", "AMD", "AVGO", "MSFT", "GOOGL"]
 EXCLUDED = set(LEADERS + ["GOOG"])
@@ -20,7 +20,7 @@ def load_sector_metadata():
     # The uploaded archive has sector information in hidden_ai_stocks.csv,
     # but not for all companies. This is sufficient to reproduce the original
     # non-tech shortlist without a live network call.
-    file = DATA_DIR / "hidden_ai_stocks.csv"
+    file = RESULTS_DIR / "hidden_ai_stocks.csv"
     if not file.exists():
         raise FileNotFoundError("Missing cached sector data: " + str(file))
     metadata = pd.read_csv(file, index_col=0)
