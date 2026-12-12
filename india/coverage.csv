@@ -1,0 +1,501 @@
+Ticker,Security,Industry,Complete,Eligible
+360ONE.NS,360 ONE WAM Ltd.,Financial Services,True,True
+ABB.NS,ABB India Ltd.,Capital Goods,True,True
+ACC.NS,ACC Ltd.,Construction Materials,True,True
+ACMESOLAR.NS,ACME Solar Holdings Ltd.,Power,False,False
+AIAENG.NS,AIA Engineering Ltd.,Capital Goods,True,True
+APLAPOLLO.NS,APL Apollo Tubes Ltd.,Capital Goods,True,True
+AUBANK.NS,AU Small Finance Bank Ltd.,Financial Services,True,True
+AWL.NS,AWL Agri Business Ltd.,Fast Moving Consumer Goods,True,True
+AADHARHFC.NS,Aadhar Housing Finance Ltd.,Financial Services,False,False
+AARTIIND.NS,Aarti Industries Ltd.,Chemicals,True,True
+AAVAS.NS,Aavas Financiers Ltd.,Financial Services,True,True
+ABBOTINDIA.NS,Abbott India Ltd.,Healthcare,True,True
+ACE.NS,Action Construction Equipment Ltd.,Capital Goods,True,True
+ACUTAAS.NS,Acutaas Chemicals Ltd.,Healthcare,True,True
+ADANIENSOL.NS,Adani Energy Solutions Ltd.,Power,True,True
+ADANIENT.NS,Adani Enterprises Ltd.,Metals & Mining,True,True
+ADANIGREEN.NS,Adani Green Energy Ltd.,Power,True,True
+ADANIPORTS.NS,Adani Ports and Special Economic Zone Ltd.,Services,True,True
+ADANIPOWER.NS,Adani Power Ltd.,Power,True,True
+ATGL.NS,Adani Total Gas Ltd.,Oil Gas & Consumable Fuels,True,True
+ABCAPITAL.NS,Aditya Birla Capital Ltd.,Financial Services,True,True
+ABREL.NS,Aditya Birla Real Estate Ltd.,Realty,True,True
+ABSLAMC.NS,Aditya Birla Sun Life AMC Ltd.,Financial Services,True,True
+CPPLUS.NS,Aditya Infotech Ltd.,Capital Goods,False,False
+AEGISLOG.NS,Aegis Logistics Ltd.,Oil Gas & Consumable Fuels,False,False
+AEGISVOPAK.NS,Aegis Vopak Terminals Ltd.,Oil Gas & Consumable Fuels,False,False
+AETHER.NS,Aether Industries Ltd.,Chemicals,True,True
+AFCONS.NS,Afcons Infrastructure Ltd.,Construction,False,False
+AFFLE.NS,Affle 3i Ltd.,Information Technology,True,False
+AJANTPHARM.NS,Ajanta Pharmaceuticals Ltd.,Healthcare,True,True
+ALKEM.NS,Alkem Laboratories Ltd.,Healthcare,True,True
+ABDL.NS,Allied Blenders and Distillers Ltd.,Fast Moving Consumer Goods,False,False
+ARE&M.NS,Amara Raja Energy & Mobility Ltd.,Automobile and Auto Components,True,True
+AMBER.NS,Amber Enterprises India Ltd.,Consumer Durables,True,True
+AMBUJACEM.NS,Ambuja Cements Ltd.,Construction Materials,True,True
+ANANDRATHI.NS,Anand Rathi Wealth Ltd.,Financial Services,True,True
+ANANTRAJ.NS,Anant Raj Ltd.,Realty,True,True
+ANGELONE.NS,Angel One Ltd.,Financial Services,True,True
+ANTHEM.NS,Anthem Biosciences Ltd.,Healthcare,False,False
+ANURAS.NS,Anupam Rasayan India Ltd.,Chemicals,True,True
+APARINDS.NS,Apar Industries Ltd.,Capital Goods,True,True
+APOLLOHOSP.NS,Apollo Hospitals Enterprise Ltd.,Healthcare,True,True
+APOLLOTYRE.NS,Apollo Tyres Ltd.,Automobile and Auto Components,True,True
+APTUS.NS,Aptus Value Housing Finance India Ltd.,Financial Services,True,True
+ASAHIINDIA.NS,Asahi India Glass Ltd.,Automobile and Auto Components,True,True
+ASHOKLEY.NS,Ashok Leyland Ltd.,Capital Goods,True,True
+ASIANPAINT.NS,Asian Paints Ltd.,Consumer Durables,True,True
+ASTERDM.NS,Aster DM Quality Care Ltd.,Healthcare,True,True
+ASTRAL.NS,Astral Ltd.,Capital Goods,True,True
+ATHERENERG.NS,Ather Energy Ltd.,Automobile and Auto Components,False,False
+ATUL.NS,Atul Ltd.,Chemicals,True,True
+AUROPHARMA.NS,Aurobindo Pharma Ltd.,Healthcare,True,True
+AIIL.NS,Authum Investment & Infrastructure Ltd.,Financial Services,False,False
+AVANTIFEED.NS,Avanti Feeds Ltd.,Fast Moving Consumer Goods,True,True
+DMART.NS,Avenue Supermarts Ltd.,Consumer Services,True,True
+AXISBANK.NS,Axis Bank Ltd.,Financial Services,True,True
+AZAD.NS,Azad Engineering Ltd.,Capital Goods,False,False
+BEML.NS,BEML Ltd.,Capital Goods,True,True
+BLS.NS,BLS International Services Ltd.,Consumer Services,True,True
+BSE.NS,BSE Ltd.,Financial Services,True,True
+BAGMANE.NS,Bagmane Prime Office REIT,Realty,False,False
+BAJAJ-AUTO.NS,Bajaj Auto Ltd.,Automobile and Auto Components,True,True
+BAJFINANCE.NS,Bajaj Finance Ltd.,Financial Services,True,True
+BAJAJFINSV.NS,Bajaj Finserv Ltd.,Financial Services,True,True
+BAJAJHLDNG.NS,Bajaj Holdings & Investment Ltd.,Financial Services,True,True
+BAJAJHFL.NS,Bajaj Housing Finance Ltd.,Financial Services,False,False
+BALKRISIND.NS,Balkrishna Industries Ltd.,Automobile and Auto Components,True,True
+BALRAMCHIN.NS,Balrampur Chini Mills Ltd.,Fast Moving Consumer Goods,True,True
+BANDHANBNK.NS,Bandhan Bank Ltd.,Financial Services,True,True
+BANKBARODA.NS,Bank of Baroda,Financial Services,True,True
+BANKINDIA.NS,Bank of India,Financial Services,True,True
+MAHABANK.NS,Bank of Maharashtra,Financial Services,True,True
+BATAINDIA.NS,Bata India Ltd.,Consumer Durables,True,True
+BELRISE.NS,Belrise Industries Ltd.,Automobile and Auto Components,False,False
+BERGEPAINT.NS,Berger Paints India Ltd.,Consumer Durables,True,True
+BHARATCOAL.NS,Bharat Coking Coal Ltd.,Oil Gas & Consumable Fuels,False,False
+BDL.NS,Bharat Dynamics Ltd.,Capital Goods,True,True
+BEL.NS,Bharat Electronics Ltd.,Capital Goods,True,True
+BHARATFORG.NS,Bharat Forge Ltd.,Automobile and Auto Components,True,True
+BHEL.NS,Bharat Heavy Electricals Ltd.,Capital Goods,True,True
+BPCL.NS,Bharat Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,True,True
+BHARTIARTL.NS,Bharti Airtel Ltd.,Telecommunication,True,True
+BHARTIHEXA.NS,Bharti Hexacom Ltd.,Telecommunication,False,False
+GROWW.NS,Billionbrains Garage Ventures Ltd.,Financial Services,False,False
+BIOCON.NS,Biocon Ltd.,Healthcare,True,True
+BSOFT.NS,Birlasoft Ltd.,Information Technology,True,False
+BBOX.NS,Black Box Ltd.,Information Technology,True,False
+BLUESTARCO.NS,Blue Star Ltd.,Consumer Durables,True,True
+BOSCHLTD.NS,Bosch Ltd.,Automobile and Auto Components,True,True
+FIRSTCRY.NS,Brainbees Solutions Ltd.,Consumer Services,False,False
+BRIGADE.NS,Brigade Enterprises Ltd.,Realty,True,True
+BRITANNIA.NS,Britannia Industries Ltd.,Fast Moving Consumer Goods,True,True
+BIRET.NS,Brookfield India Real Estate Trust,Realty,False,False
+CCL.NS,CCL Products (I) Ltd.,Fast Moving Consumer Goods,True,True
+CESC.NS,CESC Ltd.,Power,True,True
+CGPOWER.NS,CG Power and Industrial Solutions Ltd.,Capital Goods,True,True
+CIEINDIA.NS,CIE Automotive India Ltd.,Automobile and Auto Components,True,True
+CRISIL.NS,CRISIL Ltd.,Financial Services,True,True
+CANFINHOME.NS,Can Fin Homes Ltd.,Financial Services,True,True
+CANBK.NS,Canara Bank,Financial Services,True,True
+CANHLIFE.NS,Canara HSBC Life Insurance Company Ltd.,Financial Services,False,False
+CAPLIPOINT.NS,Caplin Point Laboratories Ltd.,Healthcare,True,True
+CGCL.NS,Capri Global Capital Ltd.,Financial Services,True,True
+CARBORUNIV.NS,Carborundum Universal Ltd.,Capital Goods,True,True
+CARTRADE.NS,Cartrade Tech Ltd.,Consumer Services,True,True
+CASTROLIND.NS,Castrol India Ltd.,Oil Gas & Consumable Fuels,True,True
+CEATLTD.NS,Ceat Ltd.,Automobile and Auto Components,True,True
+CEMPRO.NS,Cemindia Projects Ltd.,Construction,True,True
+CENTRALBK.NS,Central Bank of India,Financial Services,True,True
+CDSL.NS,Central Depository Services (India) Ltd.,Financial Services,True,True
+CMPDI.NS,Central Mine Planning & Design Institute Ltd.,Services,False,False
+CHAMBLFERT.NS,Chambal Fertilizers & Chemicals Ltd.,Chemicals,True,True
+CHENNPETRO.NS,Chennai Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,True,True
+CHOICEIN.NS,Choice International Ltd.,Financial Services,True,True
+CHOLAHLDNG.NS,Cholamandalam Financial Holdings Ltd.,Financial Services,True,True
+CHOLAFIN.NS,Cholamandalam Investment and Finance Company Ltd.,Financial Services,True,True
+CIPLA.NS,Cipla Ltd.,Healthcare,True,True
+CUB.NS,City Union Bank Ltd.,Financial Services,True,True
+CLEANMAX.NS,Clean Max Enviro Energy Solutions Ltd.,Power,False,False
+CLEAN.NS,Clean Science and Technology Ltd.,Chemicals,True,True
+COALINDIA.NS,Coal India Ltd.,Oil Gas & Consumable Fuels,True,True
+COCHINSHIP.NS,Cochin Shipyard Ltd.,Capital Goods,True,True
+COFORGE.NS,Coforge Ltd.,Information Technology,True,False
+COHANCE.NS,Cohance Lifesciences Ltd.,Healthcare,True,True
+COLPAL.NS,Colgate Palmolive (India) Ltd.,Fast Moving Consumer Goods,True,True
+CAMS.NS,Computer Age Management Services Ltd.,Financial Services,True,True
+CONCORDBIO.NS,Concord Biotech Ltd.,Healthcare,True,True
+CONCOR.NS,Container Corporation of India Ltd.,Services,True,True
+COROMANDEL.NS,Coromandel International Ltd.,Chemicals,True,True
+CRAFTSMAN.NS,Craftsman Automation Ltd.,Automobile and Auto Components,True,True
+CREDITACC.NS,CreditAccess Grameen Ltd.,Financial Services,True,True
+CROMPTON.NS,Crompton Greaves Consumer Electricals Ltd.,Consumer Durables,True,True
+CUMMINSIND.NS,Cummins India Ltd.,Capital Goods,True,True
+CUPID.NS,Cupid Ltd.,Fast Moving Consumer Goods,True,True
+CYIENT.NS,Cyient Ltd.,Information Technology,True,False
+DLF.NS,DLF Ltd.,Realty,True,True
+DOMS.NS,DOMS Industries Ltd.,Fast Moving Consumer Goods,False,False
+DABUR.NS,Dabur India Ltd.,Fast Moving Consumer Goods,True,True
+DALBHARAT.NS,Dalmia Bharat Ltd.,Construction Materials,True,True
+DATAPATTNS.NS,Data Patterns (India) Ltd.,Capital Goods,True,True
+DEEPAKFERT.NS,Deepak Fertilisers & Petrochemicals Corp. Ltd.,Chemicals,True,True
+DEEPAKNTR.NS,Deepak Nitrite Ltd.,Chemicals,True,True
+DELHIVERY.NS,Delhivery Ltd.,Services,True,True
+DEVYANI.NS,Devyani International Ltd.,Consumer Services,True,True
+DIVISLAB.NS,Divi's Laboratories Ltd.,Healthcare,True,True
+DIXON.NS,Dixon Technologies (India) Ltd.,Consumer Durables,True,True
+LALPATHLAB.NS,Dr. Lal Path Labs Ltd.,Healthcare,True,True
+DRREDDY.NS,Dr. Reddy's Laboratories Ltd.,Healthcare,True,True
+EIDPARRY.NS,E.I.D. Parry (India) Ltd.,Fast Moving Consumer Goods,True,True
+EIHOTEL.NS,EIH Ltd.,Consumer Services,True,True
+EMBASSY.NS,EMBASSY OFFICE PARKS REIT,Realty,False,False
+EICHERMOT.NS,Eicher Motors Ltd.,Automobile and Auto Components,True,True
+ELECON.NS,Elecon Engineering Co. Ltd.,Capital Goods,True,True
+ELGIEQUIP.NS,Elgi Equipments Ltd.,Capital Goods,True,True
+EMAMILTD.NS,Emami Ltd.,Fast Moving Consumer Goods,True,True
+EMCURE.NS,Emcure Pharmaceuticals Ltd.,Healthcare,False,False
+EMMVEE.NS,Emmvee Photovoltaic Power Ltd.,Capital Goods,False,False
+ENDURANCE.NS,Endurance Technologies Ltd.,Automobile and Auto Components,True,True
+ENGINERSIN.NS,Engineers India Ltd.,Construction,True,True
+ESCORTS.NS,Escorts Kubota Ltd.,Capital Goods,True,True
+ETERNAL.NS,Eternal Ltd.,Consumer Services,True,True
+EXIDEIND.NS,Exide Industries Ltd.,Automobile and Auto Components,True,True
+NYKAA.NS,FSN E-Commerce Ventures Ltd.,Consumer Services,True,True
+FEDERALBNK.NS,Federal Bank Ltd.,Financial Services,True,True
+FACT.NS,Fertilisers and Chemicals Travancore Ltd.,Chemicals,True,True
+FINCABLES.NS,Finolex Cables Ltd.,Capital Goods,True,True
+FSL.NS,Firstsource Solutions Ltd.,Services,True,True
+FIVESTAR.NS,Five-Star Business Finance Ltd.,Financial Services,True,True
+FORCEMOT.NS,Force Motors Ltd.,Automobile and Auto Components,False,False
+FORTIS.NS,Fortis Healthcare Ltd.,Healthcare,True,True
+FRACTAL.NS,Fractal Analytics Ltd.,Information Technology,False,False
+GAIL.NS,GAIL (India) Ltd.,Oil Gas & Consumable Fuels,True,True
+GVT&D.NS,GE Vernova T&D India Ltd.,Capital Goods,True,True
+GMRAIRPORT.NS,GMR Airports Ltd.,Services,True,True
+GABRIEL.NS,Gabriel India Ltd.,Automobile and Auto Components,True,True
+GALLANTT.NS,Gallantt Ispat Ltd.,Capital Goods,True,True
+GRSE.NS,Garden Reach Shipbuilders & Engineers Ltd.,Capital Goods,True,True
+GICRE.NS,General Insurance Corporation of India,Financial Services,True,True
+GILLETTE.NS,Gillette India Ltd.,Fast Moving Consumer Goods,True,True
+GLAND.NS,Gland Pharma Ltd.,Healthcare,True,True
+GLAXO.NS,Glaxosmithkline Pharmaceuticals Ltd.,Healthcare,True,True
+GLENMARK.NS,Glenmark Pharmaceuticals Ltd.,Healthcare,True,True
+MEDANTA.NS,Global Health Ltd.,Healthcare,True,True
+GPIL.NS,Godawari Power & Ispat Ltd.,Capital Goods,True,True
+GODFRYPHLP.NS,Godfrey Phillips India Ltd.,Fast Moving Consumer Goods,True,True
+GODREJCP.NS,Godrej Consumer Products Ltd.,Fast Moving Consumer Goods,True,True
+GODREJIND.NS,Godrej Industries Ltd.,Diversified,True,True
+GODREJPROP.NS,Godrej Properties Ltd.,Realty,True,True
+GRANULES.NS,Granules India Ltd.,Healthcare,True,True
+GRAPHITE.NS,Graphite India Ltd.,Capital Goods,True,True
+GRASIM.NS,Grasim Industries Ltd.,Construction Materials,True,True
+GRAVITA.NS,Gravita India Ltd.,Metals & Mining,True,True
+GESHIP.NS,Great Eastern Shipping Co. Ltd.,Services,True,True
+FLUOROCHEM.NS,Gujarat Fluorochemicals Ltd.,Chemicals,True,True
+GMDCLTD.NS,Gujarat Mineral Development Corporation Ltd.,Metals & Mining,True,True
+HBLENGINE.NS,HBL Engineering Ltd.,Capital Goods,True,True
+HCLTECH.NS,HCL Technologies Ltd.,Information Technology,True,False
+HDBFS.NS,HDB Financial Services Ltd.,Financial Services,False,False
+HDFCAMC.NS,HDFC Asset Management Company Ltd.,Financial Services,True,True
+HDFCBANK.NS,HDFC Bank Ltd.,Financial Services,True,True
+HDFCLIFE.NS,HDFC Life Insurance Company Ltd.,Financial Services,True,True
+HEGAM.NS,HEG Advanced Materials Ltd.,Capital Goods,True,True
+HFCL.NS,HFCL Ltd.,Telecommunication,True,True
+HAVELLS.NS,Havells India Ltd.,Consumer Durables,True,True
+HEROMOTOCO.NS,Hero MotoCorp Ltd.,Automobile and Auto Components,True,True
+HEXT.NS,Hexaware Technologies Ltd.,Information Technology,False,False
+HSCL.NS,Himadri Speciality Chemical Ltd.,Chemicals,True,True
+HINDALCO.NS,Hindalco Industries Ltd.,Metals & Mining,True,True
+HAL.NS,Hindustan Aeronautics Ltd.,Capital Goods,True,True
+HINDCOPPER.NS,Hindustan Copper Ltd.,Metals & Mining,True,True
+HINDPETRO.NS,Hindustan Petroleum Corporation Ltd.,Oil Gas & Consumable Fuels,True,True
+HINDUNILVR.NS,Hindustan Unilever Ltd.,Fast Moving Consumer Goods,True,True
+HINDZINC.NS,Hindustan Zinc Ltd.,Metals & Mining,True,True
+POWERINDIA.NS,Hitachi Energy India Ltd.,Capital Goods,True,True
+HOMEFIRST.NS,Home First Finance Company India Ltd.,Financial Services,True,True
+HONASA.NS,Honasa Consumer Ltd.,Fast Moving Consumer Goods,True,True
+HONAUT.NS,Honeywell Automation India Ltd.,Capital Goods,True,True
+HUDCO.NS,Housing & Urban Development Corporation Ltd.,Financial Services,True,True
+HYUNDAI.NS,Hyundai Motor India Ltd.,Automobile and Auto Components,False,False
+ICICIBANK.NS,ICICI Bank Ltd.,Financial Services,True,True
+ICICILIFE.NS,ICICI Life Insurance Ltd.,Financial Services,True,True
+ICICIGI.NS,ICICI Lombard General Insurance Company Ltd.,Financial Services,True,True
+ICICIAMC.NS,ICICI Prudential Asset Management Company Ltd.,Financial Services,False,False
+IDBI.NS,IDBI Bank Ltd.,Financial Services,True,True
+IDFCFIRSTB.NS,IDFC First Bank Ltd.,Financial Services,True,True
+IFCI.NS,IFCI Ltd.,Financial Services,True,True
+IIFL.NS,IIFL Finance Ltd.,Financial Services,True,True
+INOXINDIA.NS,INOX India Ltd.,Capital Goods,False,False
+IRB.NS,IRB Infrastructure Developers Ltd.,Construction,True,True
+IRCON.NS,IRCON International Ltd.,Construction,True,True
+ITCHOTELS.NS,ITC Hotels Ltd.,Consumer Services,False,False
+ITC.NS,ITC Ltd.,Fast Moving Consumer Goods,True,True
+ITI.NS,ITI Ltd.,Telecommunication,True,True
+INDIACEM.NS,India Cements Ltd.,Construction Materials,True,True
+INDIAMART.NS,Indiamart Intermesh Ltd.,Consumer Services,True,True
+INDIANB.NS,Indian Bank,Financial Services,True,True
+IEX.NS,Indian Energy Exchange Ltd.,Financial Services,True,True
+INDHOTEL.NS,Indian Hotels Co. Ltd.,Consumer Services,True,True
+IOC.NS,Indian Oil Corporation Ltd.,Oil Gas & Consumable Fuels,True,True
+IOB.NS,Indian Overseas Bank,Financial Services,True,True
+IRCTC.NS,Indian Railway Catering And Tourism Corporation Ltd.,Consumer Services,True,True
+IRFC.NS,Indian Railway Finance Corporation Ltd.,Financial Services,True,True
+IREDA.NS,Indian Renewable Energy Development Agency Ltd.,Financial Services,True,True
+IGL.NS,Indraprastha Gas Ltd.,Oil Gas & Consumable Fuels,True,True
+INDUSTOWER.NS,Indus Towers Ltd.,Telecommunication,True,True
+INDUSINDBK.NS,IndusInd Bank Ltd.,Financial Services,True,True
+NAUKRI.NS,Info Edge (India) Ltd.,Consumer Services,True,True
+INFY.NS,Infosys Ltd.,Information Technology,True,False
+INOXWIND.NS,Inox Wind Ltd.,Capital Goods,True,True
+INTELLECT.NS,Intellect Design Arena Ltd.,Information Technology,True,False
+INDIGO.NS,InterGlobe Aviation Ltd.,Services,True,True
+IGIL.NS,International Gemological Institute Ltd.,Services,False,False
+IKS.NS,Inventurus Knowledge Solutions Ltd.,Information Technology,False,False
+IPCALAB.NS,Ipca Laboratories Ltd.,Healthcare,True,True
+JKCEMENT.NS,J.K. Cement Ltd.,Construction Materials,True,True
+JBMA.NS,JBM Auto Ltd.,Automobile and Auto Components,True,True
+JKTYRE.NS,JK Tyre & Industries Ltd.,Automobile and Auto Components,True,True
+JMFINANCIL.NS,JM Financial Ltd.,Financial Services,True,True
+JSWCEMENT.NS,JSW Cement Ltd.,Construction Materials,False,False
+JSWENERGY.NS,JSW Energy Ltd.,Power,True,True
+JSWINFRA.NS,JSW Infrastructure Ltd.,Services,True,True
+JSWSTEEL.NS,JSW Steel Ltd.,Metals & Mining,True,True
+JAINREC.NS,Jain Resource Recycling Ltd.,Metals & Mining,False,False
+JPPOWER.NS,Jaiprakash Power Ventures Ltd.,Power,True,True
+J&KBANK.NS,Jammu & Kashmir Bank Ltd.,Financial Services,True,True
+JINDALSAW.NS,Jindal Saw Ltd.,Capital Goods,True,True
+JSL.NS,Jindal Stainless Ltd.,Metals & Mining,True,True
+JINDALSTEL.NS,Jindal Steel Ltd.,Metals & Mining,True,True
+JIOFIN.NS,Jio Financial Services Ltd.,Financial Services,True,True
+JUBLFOOD.NS,Jubilant Foodworks Ltd.,Consumer Services,True,True
+JUBLINGREA.NS,Jubilant Ingrevia Ltd.,Chemicals,True,True
+JWL.NS,Jupiter Wagons Ltd.,Capital Goods,True,True
+JYOTICNC.NS,Jyoti CNC Automation Ltd.,Capital Goods,False,False
+KPRMILL.NS,K.P.R. Mill Ltd.,Textiles,True,True
+KEI.NS,KEI Industries Ltd.,Capital Goods,True,True
+KPITTECH.NS,KPIT Technologies Ltd.,Information Technology,True,False
+KSB.NS,KSB Ltd.,Capital Goods,True,True
+KAJARIACER.NS,Kajaria Ceramics Ltd.,Consumer Durables,True,True
+KPIL.NS,Kalpataru Projects International Ltd.,Construction,True,True
+KALYANKJIL.NS,Kalyan Jewellers India Ltd.,Consumer Durables,True,True
+KARURVYSYA.NS,Karur Vysya Bank Ltd.,Financial Services,True,True
+KAYNES.NS,Kaynes Technology India Ltd.,Capital Goods,True,True
+KEC.NS,Kec International Ltd.,Construction,True,True
+KFINTECH.NS,Kfin Technologies Ltd.,Financial Services,True,True
+KIRLOSBROS.NS,Kirloskar Brothers Ltd.,Capital Goods,True,True
+KIRLOSENG.NS,Kirloskar Oil Eng Ltd.,Capital Goods,True,True
+KOTAKBANK.NS,Kotak Mahindra Bank Ltd.,Financial Services,True,True
+KIMS.NS,Krishna Institute of Medical Sciences Ltd.,Healthcare,True,True
+LTF.NS,L&T Finance Ltd.,Financial Services,True,True
+LTTS.NS,L&T Technology Services Ltd.,Information Technology,True,False
+LGEINDIA.NS,LG Electronics India Ltd.,Consumer Durables,False,False
+LICHSGFIN.NS,LIC Housing Finance Ltd.,Financial Services,True,True
+LTFOODS.NS,LT Foods Ltd.,Fast Moving Consumer Goods,True,True
+LTM.NS,LTM Ltd.,Information Technology,True,False
+LT.NS,Larsen & Toubro Ltd.,Construction,True,True
+LAURUSLABS.NS,Laurus Labs Ltd.,Healthcare,True,True
+LEMONTREE.NS,Lemon Tree Hotels Ltd.,Consumer Services,True,True
+LENSKART.NS,Lenskart Solutions Ltd.,Consumer Services,False,False
+LICI.NS,Life Insurance Corporation of India,Financial Services,True,True
+LINDEINDIA.NS,Linde India Ltd.,Chemicals,True,True
+LLOYDSME.NS,Lloyds Metals And Energy Ltd.,Metals & Mining,True,True
+LODHA.NS,Lodha Developers Ltd.,Realty,True,True
+LUPIN.NS,Lupin Ltd.,Healthcare,True,True
+MMTC.NS,MMTC Ltd.,Services,True,True
+MRF.NS,MRF Ltd.,Automobile and Auto Components,True,True
+MTARTECH.NS,MTAR Technologies Ltd.,Capital Goods,True,True
+MGL.NS,Mahanagar Gas Ltd.,Oil Gas & Consumable Fuels,True,True
+M&MFIN.NS,Mahindra & Mahindra Financial Services Ltd.,Financial Services,True,True
+M&M.NS,Mahindra & Mahindra Ltd.,Automobile and Auto Components,True,True
+MANAPPURAM.NS,Manappuram Finance Ltd.,Financial Services,True,True
+MRPL.NS,Mangalore Refinery & Petrochemicals Ltd.,Oil Gas & Consumable Fuels,True,True
+MANKIND.NS,Mankind Pharma Ltd.,Healthcare,True,True
+MARICO.NS,Marico Ltd.,Fast Moving Consumer Goods,True,True
+MARUTI.NS,Maruti Suzuki India Ltd.,Automobile and Auto Components,True,True
+MFSL.NS,Max Financial Services Ltd.,Financial Services,True,True
+MAXHEALTH.NS,Max Healthcare Institute Ltd.,Healthcare,True,True
+MAZDOCK.NS,Mazagoan Dock Shipbuilders Ltd.,Capital Goods,True,True
+MEESHO.NS,Meesho Ltd.,Consumer Services,False,False
+MINDACORP.NS,Minda Corporation Ltd.,Automobile and Auto Components,True,True
+MSUMI.NS,Motherson Sumi Wiring India Ltd.,Automobile and Auto Components,True,True
+MOTILALOFS.NS,Motilal Oswal Financial Services Ltd.,Financial Services,True,True
+MPHASIS.NS,MphasiS Ltd.,Information Technology,True,False
+MCX.NS,Multi Commodity Exchange of India Ltd.,Financial Services,True,True
+MUTHOOTFIN.NS,Muthoot Finance Ltd.,Financial Services,True,True
+NATCOPHARM.NS,NATCO Pharma Ltd.,Healthcare,True,True
+NBCC.NS,NBCC (India) Ltd.,Construction,True,True
+NCC.NS,NCC Ltd.,Construction,True,True
+NHPC.NS,NHPC Ltd.,Power,True,True
+NLCINDIA.NS,NLC India Ltd.,Power,True,True
+NMDC.NS,NMDC Ltd.,Metals & Mining,True,True
+NSLNISP.NS,NMDC Steel Ltd.,Metals & Mining,True,True
+NTPCGREEN.NS,NTPC Green Energy Ltd.,Power,False,False
+NTPC.NS,NTPC Ltd.,Power,True,True
+NH.NS,Narayana Hrudayalaya Ltd.,Healthcare,True,True
+NATIONALUM.NS,National Aluminium Co. Ltd.,Metals & Mining,True,True
+NAVA.NS,Nava Ltd.,Power,True,True
+NAVINFLUOR.NS,Navin Fluorine International Ltd.,Chemicals,True,True
+NESTLEIND.NS,Nestle India Ltd.,Fast Moving Consumer Goods,True,True
+NETWEB.NS,Netweb Technologies India Ltd.,Information Technology,True,False
+NEULANDLAB.NS,Neuland Laboratories Ltd.,Healthcare,True,True
+NAM-INDIA.NS,Nippon Life India Asset Management Ltd.,Financial Services,True,True
+NUVAMA.NS,Nuvama Wealth Management Ltd.,Financial Services,True,True
+NUVOCO.NS,Nuvoco Vistas Corporation Ltd.,Construction Materials,True,True
+OBEROIRLTY.NS,Oberoi Realty Ltd.,Realty,True,True
+ONGC.NS,Oil & Natural Gas Corporation Ltd.,Oil Gas & Consumable Fuels,True,True
+OIL.NS,Oil India Ltd.,Oil Gas & Consumable Fuels,True,True
+OLAELEC.NS,Ola Electric Mobility Ltd.,Automobile and Auto Components,False,False
+OLECTRA.NS,Olectra Greentech Ltd.,Automobile and Auto Components,True,True
+PAYTM.NS,One 97 Communications Ltd.,Financial Services,True,True
+ONESOURCE.NS,Onesource Specialty Pharma Ltd.,Healthcare,False,False
+OFSS.NS,Oracle Financial Services Software Ltd.,Information Technology,True,False
+POLICYBZR.NS,PB Fintech Ltd.,Financial Services,True,True
+PCBL.NS,PCBL Chemical Ltd.,Chemicals,True,True
+PGEL.NS,PG Electroplast Ltd.,Consumer Durables,True,True
+PIIND.NS,PI Industries Ltd.,Chemicals,True,True
+PNBHOUSING.NS,PNB Housing Finance Ltd.,Financial Services,True,True
+PTCIL.NS,PTC Industries Ltd.,Capital Goods,True,True
+PVRINOX.NS,PVR INOX Ltd.,Media Entertainment & Publication,False,False
+PAGEIND.NS,Page Industries Ltd.,Textiles,True,True
+PARADEEP.NS,Paradeep Phosphates Ltd.,Chemicals,True,True
+PATANJALI.NS,Patanjali Foods Ltd.,Fast Moving Consumer Goods,True,True
+PERSISTENT.NS,Persistent Systems Ltd.,Information Technology,True,False
+PETRONET.NS,Petronet LNG Ltd.,Oil Gas & Consumable Fuels,True,True
+PHOENIXLTD.NS,Phoenix Mills Ltd.,Realty,True,True
+PWL.NS,Physicswallah Ltd.,Consumer Services,False,False
+PIDILITIND.NS,Pidilite Industries Ltd.,Chemicals,True,True
+PINELABS.NS,Pine Labs Ltd.,Financial Services,False,False
+PIRAMALFIN.NS,Piramal Finance Ltd.,Financial Services,False,False
+PPLPHARMA.NS,Piramal Pharma Ltd.,Healthcare,True,True
+POLYMED.NS,Poly Medicure Ltd.,Healthcare,True,True
+POLYCAB.NS,Polycab India Ltd.,Capital Goods,True,True
+POONAWALLA.NS,Poonawalla Fincorp Ltd.,Financial Services,True,True
+PFC.NS,Power Finance Corporation Ltd.,Financial Services,True,True
+POWERGRID.NS,Power Grid Corporation of India Ltd.,Power,True,True
+PREMIERENE.NS,Premier Energies Ltd.,Capital Goods,False,False
+PRESTIGE.NS,Prestige Estates Projects Ltd.,Realty,True,True
+PFOCUS.NS,Prime Focus Ltd.,Media Entertainment & Publication,True,True
+PRIVISCL.NS,Privi Speciality Chemicals Ltd.,Chemicals,True,True
+PNB.NS,Punjab National Bank,Financial Services,True,True
+RRKABEL.NS,R R Kabel Ltd.,Capital Goods,False,False
+RBLBANK.NS,RBL Bank Ltd.,Financial Services,True,True
+RECLTD.NS,REC Ltd.,Financial Services,True,True
+RHIM.NS,RHI MAGNESITA INDIA LTD.,Capital Goods,True,True
+RITES.NS,RITES Ltd.,Construction,True,True
+RADICO.NS,Radico Khaitan Ltd,Fast Moving Consumer Goods,True,True
+RVNL.NS,Rail Vikas Nigam Ltd.,Construction,True,True
+RAILTEL.NS,Railtel Corporation Of India Ltd.,Telecommunication,True,True
+RAINBOW.NS,Rainbow Childrens Medicare Ltd.,Healthcare,True,True
+RKFORGE.NS,Ramkrishna Forgings Ltd.,Automobile and Auto Components,True,True
+REDINGTON.NS,Redington Ltd.,Services,True,True
+RELIANCE.NS,Reliance Industries Ltd.,Oil Gas & Consumable Fuels,True,True
+RPOWER.NS,Reliance Power Ltd.,Power,True,True
+RUBICON.NS,Rubicon Research Ltd.,Healthcare,False,False
+SBICARD.NS,SBI Cards and Payment Services Ltd.,Financial Services,True,True
+SBILIFE.NS,SBI Life Insurance Company Ltd.,Financial Services,True,True
+SJVN.NS,SJVN Ltd.,Power,True,True
+SHRIPISTON.NS,SPR Auto Technologies Ltd.,Automobile and Auto Components,True,True
+SRF.NS,SRF Ltd.,Chemicals,True,True
+SAGILITY.NS,Sagility Ltd.,Information Technology,False,False
+SAILIFE.NS,Sai Life Sciences Ltd.,Healthcare,False,False
+SAMMAANCAP.NS,Sammaan Capital Ltd.,Financial Services,True,True
+MOTHERSON.NS,Samvardhana Motherson International Ltd.,Automobile and Auto Components,True,True
+SANSERA.NS,Sansera Engineering Ltd.,Automobile and Auto Components,True,True
+SARDAEN.NS,Sarda Energy and Minerals Ltd.,Metals & Mining,True,True
+SCHAEFFLER.NS,Schaeffler India Ltd.,Automobile and Auto Components,True,True
+SCHNEIDER.NS,Schneider Electric Infrastructure Ltd.,Capital Goods,True,True
+SCI.NS,Shipping Corporation of India Ltd.,Services,True,True
+SHREECEM.NS,Shree Cement Ltd.,Construction Materials,True,True
+SHRIRAMFIN.NS,Shriram Finance Ltd.,Financial Services,True,True
+SHYAMMETL.NS,Shyam Metalics and Energy Ltd.,Capital Goods,True,True
+ENRIN.NS,Siemens Energy India Ltd.,Capital Goods,False,False
+SIEMENS.NS,Siemens Ltd.,Capital Goods,True,True
+SIGNATURE.NS,Signatureglobal (India) Ltd.,Realty,True,True
+SOBHA.NS,Sobha Ltd.,Realty,True,True
+SOLARINDS.NS,Solar Industries India Ltd.,Chemicals,True,True
+SONACOMS.NS,Sona BLW Precision Forgings Ltd.,Automobile and Auto Components,True,True
+STARHEALTH.NS,Star Health and Allied Insurance Company Ltd.,Financial Services,True,True
+SBIN.NS,State Bank of India,Financial Services,True,True
+SAIL.NS,Steel Authority of India Ltd.,Metals & Mining,True,True
+STLTECH.NS,Sterlite Technologies Ltd.,Telecommunication,True,True
+SUMICHEM.NS,Sumitomo Chemical India Ltd.,Chemicals,True,True
+SUNPHARMA.NS,Sun Pharmaceutical Industries Ltd.,Healthcare,True,True
+SUNTV.NS,Sun TV Network Ltd.,Media Entertainment & Publication,True,True
+SUNDARMFIN.NS,Sundaram Finance Ltd.,Financial Services,True,True
+SUPREMEIND.NS,Supreme Industries Ltd.,Capital Goods,True,True
+SUZLON.NS,Suzlon Energy Ltd.,Capital Goods,True,True
+SWANCORP.NS,Swan Corp Ltd.,Chemicals,True,True
+SWIGGY.NS,Swiggy Ltd.,Consumer Services,False,False
+SYNGENE.NS,Syngene International Ltd.,Healthcare,True,True
+SYRMA.NS,Syrma SGS Technology Ltd.,Capital Goods,True,True
+TBOTEK.NS,TBO Tek Ltd.,Consumer Services,False,False
+TDPOWERSYS.NS,TD Power Systems Ltd.,Capital Goods,True,True
+TVSMOTOR.NS,TVS Motor Company Ltd.,Automobile and Auto Components,True,True
+TATACAP.NS,Tata Capital Ltd.,Financial Services,False,False
+TATACHEM.NS,Tata Chemicals Ltd.,Chemicals,True,True
+TATACOMM.NS,Tata Communications Ltd.,Telecommunication,True,True
+TCS.NS,Tata Consultancy Services Ltd.,Information Technology,True,False
+TATACONSUM.NS,Tata Consumer Products Ltd.,Fast Moving Consumer Goods,True,True
+TATAELXSI.NS,Tata Elxsi Ltd.,Information Technology,True,False
+TATAINVEST.NS,Tata Investment Corporation Ltd.,Financial Services,True,True
+TMCV.NS,Tata Motors Ltd.,Capital Goods,False,False
+TMPV.NS,Tata Motors Passenger Vehicles Ltd.,Automobile and Auto Components,True,True
+TATAPOWER.NS,Tata Power Co. Ltd.,Power,True,True
+TATASTEEL.NS,Tata Steel Ltd.,Metals & Mining,True,True
+TATATECH.NS,Tata Technologies Ltd.,Information Technology,True,False
+TTML.NS,Tata Teleservices (Maharashtra) Ltd.,Telecommunication,True,True
+TECHM.NS,Tech Mahindra Ltd.,Information Technology,True,False
+TECHNOE.NS,Techno Electric & Engineering Company Ltd.,Construction,True,True
+TEGA.NS,Tega Industries Ltd.,Capital Goods,True,True
+TEJASNET.NS,Tejas Networks Ltd.,Telecommunication,True,True
+TENNIND.NS,Tenneco Clean Air India Ltd.,Automobile and Auto Components,False,False
+THANGAMAYL.NS,Thangamayil Jewellery Ltd.,Consumer Durables,True,True
+NIACL.NS,The New India Assurance Company Ltd.,Financial Services,True,True
+RAMCOCEM.NS,The Ramco Cements Ltd.,Construction Materials,True,True
+THERMAX.NS,Thermax Ltd.,Capital Goods,True,True
+TIMKEN.NS,Timken India Ltd.,Capital Goods,True,True
+TITAGARH.NS,Titagarh Rail Systems Ltd.,Capital Goods,True,True
+TITAN.NS,Titan Company Ltd.,Consumer Durables,True,True
+TORNTPHARM.NS,Torrent Pharmaceuticals Ltd.,Healthcare,True,True
+TORNTPOWER.NS,Torrent Power Ltd.,Power,True,True
+TARIL.NS,Transformers And Rectifiers (India) Ltd.,Capital Goods,True,True
+TRENT.NS,Trent Ltd.,Consumer Services,True,True
+TRIDENT.NS,Trident Ltd.,Textiles,True,True
+TRITURBINE.NS,Triveni Turbine Ltd.,Capital Goods,True,True
+TIINDIA.NS,Tube Investments of India Ltd.,Automobile and Auto Components,True,True
+UCOBANK.NS,UCO Bank,Financial Services,True,True
+UNOMINDA.NS,UNO Minda Ltd.,Automobile and Auto Components,True,True
+UPL.NS,UPL Ltd.,Chemicals,True,True
+UTIAMC.NS,UTI Asset Management Company Ltd.,Financial Services,True,True
+ULTRACEMCO.NS,UltraTech Cement Ltd.,Construction Materials,True,True
+UNIONBANK.NS,Union Bank of India,Financial Services,True,True
+UBL.NS,United Breweries Ltd.,Fast Moving Consumer Goods,True,True
+UNITDSPR.NS,United Spirits Ltd.,Fast Moving Consumer Goods,True,True
+URBANCO.NS,Urban Company Ltd.,Consumer Services,False,False
+USHAMART.NS,Usha Martin Ltd.,Capital Goods,True,True
+VTL.NS,Vardhman Textiles Ltd.,Textiles,True,True
+VBL.NS,Varun Beverages Ltd.,Fast Moving Consumer Goods,True,True
+VAML.NS,Vedanta Aluminium Metal Ltd.,Metals & Mining,False,False
+VISL.NS,Vedanta Iron and Steel Ltd.,Metals & Mining,False,False
+VEDL.NS,Vedanta Ltd.,Metals & Mining,True,True
+VOGL.NS,Vedanta Oil and Gas Ltd.,Oil Gas & Consumable Fuels,False,False
+VEDPOWER.NS,Vedanta Power Ltd.,Power,False,False
+VIJAYA.NS,Vijaya Diagnostic Centre Ltd.,Healthcare,True,True
+VMM.NS,Vishal Mega Mart Ltd.,Consumer Services,False,False
+IDEA.NS,Vodafone Idea Ltd.,Telecommunication,True,True
+VOLTAS.NS,Voltas Ltd.,Consumer Durables,True,True
+WAAREEENER.NS,Waaree Energies Ltd.,Capital Goods,False,False
+WELCORP.NS,Welspun Corp Ltd.,Capital Goods,True,True
+WELSPUNLIV.NS,Welspun Living Ltd.,Textiles,True,True
+WHIRLPOOL.NS,Whirlpool of India Ltd.,Consumer Durables,True,True
+WIPRO.NS,Wipro Ltd.,Information Technology,True,False
+WOCKPHARMA.NS,Wockhardt Ltd.,Healthcare,True,True
+YESBANK.NS,Yes Bank Ltd.,Financial Services,True,True
+ZFCVINDIA.NS,ZF Commercial Vehicle Control Systems India Ltd.,Automobile and Auto Components,True,True
+ZEEL.NS,Zee Entertainment Enterprises Ltd.,Media Entertainment & Publication,True,True
+ZENTEC.NS,Zen Technologies Ltd.,Capital Goods,True,True
+ZENSARTECH.NS,Zensar Technolgies Ltd.,Information Technology,True,False
+ZYDUSLIFE.NS,Zydus Lifesciences Ltd.,Healthcare,True,True
+ZYDUSWELL.NS,Zydus Wellness Ltd.,Fast Moving Consumer Goods,True,True
+ECLERX.NS,eClerx Services Ltd.,Services,True,True

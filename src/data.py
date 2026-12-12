@@ -242,3 +242,92 @@ def standardize_returns(
     )
 
     return train_scaled, test_scaled
+
+def refresh_snapshot():
+    """Download a new snapshot separately. Only publish a validated file."""
+    from .config import DATA_DIR, AI_LEADERS
+    companies = fetch_sp500_metadata().set_index("Symbol")
+    companies.index = companies.index.str.strip().str.replace(".", "-", regex=False)
+    if len(companies) < 490 or not companies.index.is_unique:
+        raise ValueError("Incomplete or duplicate membership list")
+    prices = download_stock_prices(companies.index.tolist() + ["SPY"])
+    prices = prices.loc[prices.index < pd.Timestamp.now().normalize()]
+    if len(prices) < 500 or "SPY" not in prices or prices.SPY.isna().any():
+        raise ValueError("Incomplete benchmark or price data")
+    returns = prepare_returns(prices.drop(columns="SPY"))
+    if len(returns.columns) < 400 or not set(AI_LEADERS) <= set(returns) or not np.isfinite(returns).all().all():
+        raise ValueError("Insufficient coverage. Original snapshot retained.")
+    tmp = DATA_DIR / "refresh.tmp"
+    import zipfile
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("prices.csv", prices.to_csv())
+        archive.writestr("metadata.csv", companies[["Security","GICS Sector"]].to_csv())
+    tmp.replace(DATA_DIR / "refresh.zip")
+
+
+def india_close(symbol):
+    """Daily Yahoo adjusted closes, dated in India Standard Time."""
+    from urllib.parse import quote
+    url = "https://query1.finance.yahoo.com/v8/finance/chart/" + quote(symbol, safe="")
+    response = requests.get(url, params={"range":"3y", "interval":"1d"},
+                            headers={"User-Agent":"Mozilla/5.0"}, timeout=18)
+    response.raise_for_status()
+    chart = response.json()["chart"]["result"][0]
+    dates = pd.to_datetime(chart["timestamp"], unit="s", utc=True).tz_convert("Asia/Kolkata")
+    prices = chart["indicators"]["adjclose"][0]["adjclose"]
+    close = pd.Series(prices, index=dates.tz_localize(None).normalize(), name=symbol, dtype=float)
+    today = pd.Timestamp.now(tz="Asia/Kolkata").tz_localize(None).normalize()
+    return close[~close.index.duplicated(keep="last") & (close.index < today)].sort_index()
+
+
+def refresh_india():
+    from .config import INDIA_LEADERS, NIFTY_URLS, DATA_DIR
+    from concurrent.futures import ThreadPoolExecutor
+    import zipfile
+    import time
+    for url in NIFTY_URLS:
+        try:
+            response = requests.get(url, headers={"User-Agent":"Mozilla/5.0"}, timeout=18)
+            response.raise_for_status()
+            meta = pd.read_csv(StringIO(response.content.decode("utf-8-sig")))
+            meta = meta[["Symbol","Company Name","Industry"]].dropna()
+            if 490 <= len(meta) <= 520 and meta.Symbol.is_unique:
+                break
+        except (requests.RequestException, ValueError, KeyError):
+            continue
+    else:
+        raise RuntimeError("Could not retrieve NIFTY 500 metadata. Existing snapshot retained.")
+    meta["Ticker"] = meta.Symbol.str.strip() + ".NS"
+    meta = meta.set_index("Ticker").rename(columns={"Company Name":"Security","Industry":"GICS Sector"})
+    bench = india_close("^NSEI").dropna()
+    if len(bench) < 600 or (bench <= 0).any():
+        raise ValueError("NIFTY 50 history incomplete")
+
+    def fetch(symbol):
+        for delay in (0, 2):
+            time.sleep(delay)
+            try:
+                return india_close(symbol).reindex(bench.index)
+            except (requests.RequestException, ValueError, TypeError, IndexError, KeyError):
+                pass
+        return pd.Series(index=bench.index, name=symbol, dtype=float)
+
+    series = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for i, prices in enumerate(pool.map(fetch, meta.index), 1):
+            series.append(prices)
+            if i % 50 == 0:
+                print(f"India: fetched {i}/{len(meta)} symbols", flush=True)
+    panel = pd.concat(series, axis=1)
+    panel = panel.where((panel > 0) & np.isfinite(panel))
+    usable = panel.dropna(axis=1)
+    missing = set(INDIA_LEADERS) - set(usable)
+    print("Complete histories:", len(usable.columns), "Missing references:", missing)
+    if len(usable.columns) < 350 or missing:
+        raise ValueError("Insufficient India history. Existing snapshot retained.")
+    panel = pd.concat([panel, bench], axis=1)
+    tmp = DATA_DIR/"india.tmp"
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("prices.csv", panel.to_csv(index_label="Date"))
+        archive.writestr("metadata.csv", meta.to_csv())
+    tmp.replace(DATA_DIR/"india.zip")

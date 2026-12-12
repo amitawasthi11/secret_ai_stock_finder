@@ -1,9 +1,11 @@
+import argparse
 import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 
 from src.model import rmt_summary
-from src.ranking import score_stocks
+from src.ranking import score_stocks, rank_with_momentum
+from src.portfolio_sim import simulate, CAPITAL, inverse_volatility
 from src.config import RESULTS_DIR
 from src.data import load_returns, split_returns
 
@@ -19,10 +21,10 @@ REBALANCE_DAYS = 21
 TRANSACTION_COST = 0.001
 
 
-def select_stocks(
+def rank_candidates(
     historical_data,
     metadata,
-    top_n=10
+    leaders=None
 ):
 
     """Fit a fresh PCA model using only returns through the signal date."""
@@ -64,7 +66,7 @@ def select_stocks(
     )
 
     # Step 5: Calculate AI scores
-    scores = score_stocks(weights)
+    scores = score_stocks(weights, leaders)
 
     # Step 6: Merge company metadata
     candidates = scores.to_frame().join(
@@ -88,7 +90,11 @@ def select_stocks(
         ascending=False
     )
 
-    # Step 9: Select top stocks
+    return candidates, n_components
+
+
+def select_stocks(historical_data, metadata, top_n=TOP_N):
+    candidates, n_components = rank_candidates(historical_data, metadata)
     selected = candidates.head(top_n)
 
     if len(selected) < top_n:
@@ -97,7 +103,33 @@ def select_stocks(
     return selected, n_components
 
 
-def main():
+def compare_strategies(returns, baseline, selections):
+    """Use identical execution dates, fees and allocation rules for both runs."""
+    momentum = pd.concat(selections, ignore_index=True)
+    baseline["Execution_Date"] = pd.to_datetime(baseline["Execution_Date"])
+    runs = {}
+    weighted = baseline.copy()
+    for date, group in baseline.groupby("Execution_Date"):
+        # Strictly exclude the execution day and all future returns.
+        history = returns.loc[returns.index < date, group.Ticker.tolist()]
+        weights = inverse_volatility(history)
+        weighted.loc[group.index, "Weight"] = group.Ticker.map(weights)
+    weighted.to_csv(RESULTS_DIR / "volatility_history.csv", index=False)
+    for name, history in [("PCA", baseline), ("Momentum", momentum), ("Inverse volatility", weighted)]:
+        daily = simulate(returns, history)
+        runs[name] = daily
+        end = daily.Value.iloc[-1]
+        drawdown = daily.Value / daily.Value.cummax().clip(lower=CAPITAL) - 1
+        print(f"{name}: ${end:,.2f} | return {end/CAPITAL-1:.2%} | "
+              f"fees ${daily.Fee.sum():.2f} | max drawdown {drawdown.min():.2%}")
+
+    comparison = pd.concat(runs, axis=1)
+    comparison.columns = [f"{name}_{metric}" for name, metric in comparison.columns]
+    comparison.to_csv(RESULTS_DIR / "momentum_comparison.csv")
+    momentum.to_csv(RESULTS_DIR / "momentum_history.csv", index=False)
+
+
+def main(compare=False):
     returns = load_returns("sp500_returns_new.csv")
 
     train, test = split_returns(returns)
@@ -132,6 +164,7 @@ def main():
     schedule = []
 
     portfolio_history = []
+    selections = []
 
     for i in range(
         start_index,
@@ -151,11 +184,19 @@ def main():
         ]
 
         # Retrain model and select stocks
-        selected, n_components = select_stocks(
-            historical_data,
-            metadata,
-            TOP_N
-        )
+        if compare:
+            # Use one PCA fit for both strategies. Rank all candidates before taking ten.
+            candidates, n_components = rank_candidates(historical_data, metadata)
+            if len(candidates) < TOP_N:
+                raise ValueError("Insufficient eligible stocks.")
+            selected = candidates.head(TOP_N)
+            combined = rank_with_momentum(candidates, historical_data).head(TOP_N)
+            combined = combined.rename_axis("Ticker").reset_index()
+            combined.insert(0, "Execution_Date", execution_date)
+            combined.insert(0, "Signal_Date", signal_date)
+            selections.append(combined)
+        else:
+            selected, n_components = select_stocks(historical_data, metadata, TOP_N)
 
         selected_tickers = selected.index.tolist()
 
@@ -185,6 +226,9 @@ def main():
                 ]
             })
 
+        if compare:
+            continue
+
         # Display current portfolio
         print("\n" + "=" * 60)
 
@@ -211,6 +255,10 @@ def main():
         raise RuntimeError("Unexpected number of holding days.")
 
     RESULTS_DIR.mkdir(exist_ok=True, parents=True)
+    if compare:
+        compare_strategies(returns, portfolio_df, selections)
+        return
+
     schedule_df.to_csv(
         RESULTS_DIR / "backtest_schedule.csv",
         index=False
@@ -242,4 +290,58 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--compare", action="store_true",
+                        help="Compare PCA, momentum and inverse volatility without replacing baseline files")
+    main(compare=parser.parse_args().compare)
+
+
+def experiments(returns, metadata, leaders=None):
+    """Refit once per signal, then compare policies on identical dates."""
+    from src.config import LOOKBACK, REGIME_DAYS, SECTOR_LIMIT
+    from src.model import ridge_scores
+    from src.portfolio_sim import minimum_variance
+    import numpy as np
+
+    train, _ = split_returns(returns)
+    orders = []
+    for i in range(len(train), len(returns)-1, REBALANCE_DAYS):
+        past = returns.iloc[:i]
+        ranked, pcs = rank_candidates(past, metadata, leaders)
+        if len(ranked) < TOP_N or len(past) < REGIME_DAYS:
+            raise ValueError("Insufficient historical data or sector coverage")
+        combo = rank_with_momentum(ranked, past)
+        predictions = ridge_scores(past, ranked.index)
+        ml = (predictions.rank(pct=True) + ranked.AI_Score.rank(pct=True))/2
+        names = ranked.head(TOP_N).index
+        recent = past[names].tail(LOOKBACK)
+        vol = recent.std()
+        if (vol <= 0).any():
+            raise ValueError("Zero volatility in the latest allocation window")
+        # Equal-weight market proxy built entirely from historical observations.
+        proxy = (1 + np.expm1(past.tail(REGIME_DAYS)).mean(axis=1)).cumprod()
+        risk_on = proxy.iloc[-1] >= proxy.mean()
+        limited = ranked[ranked.groupby("GICS Sector").cumcount() < int(TOP_N*SECTOR_LIMIT)]
+        if len(limited) < TOP_N:
+            raise ValueError("Insufficient sectors for the allocation limit")
+
+        def equal(index):
+            return pd.Series(1 / len(index), index=index)
+
+        policies = {
+            "PCA": equal(names),
+            "Momentum": equal(combo.head(TOP_N).index),
+            "Inverse volatility": inverse_volatility(recent),
+            "Minimum variance": minimum_variance(recent),
+            "Sector cap": equal(limited.head(TOP_N).index),
+            "Trend filter": equal(names if risk_on else ["CASH"]),
+            "Ridge blend": equal(ml.nlargest(TOP_N).index)
+        }
+        for strategy, weights in policies.items():
+            for ticker, weight in weights.items():
+                orders.append((strategy, past.index[-1], returns.index[i], ticker,
+                               weight, pcs, risk_on, ranked.AI_Score.get(ticker),
+                               predictions.get(ticker)))
+        print(f"{returns.index[i].date()}  {pcs} PCs  |  {len(ranked)} eligible", flush=True)
+    return pd.DataFrame(orders, columns=["Strategy","Signal_Date","Execution_Date","Ticker",
+                                        "Weight","PCs","Risk_On","AI_Score","Ridge_Estimate"])

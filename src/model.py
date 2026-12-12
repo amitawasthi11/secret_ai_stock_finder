@@ -25,3 +25,25 @@ def rmt_summary(train):
     summary = pd.DataFrame({"Component": [f"PC{i+1}" for i in range(len(eig))],
                             "Eigenvalue": eig, "Above_MP": eig > mp_upper})
     return summary, mp_upper
+
+
+def ridge_scores(history, names, horizon=21):
+    """Pool historical monthly samples. All targets end on or before signal day."""
+    from sklearn.linear_model import Ridge
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    import numpy as np
+    x = history[names]
+
+    def features(frame):
+        return np.column_stack([frame.tail(k).sum() for k in (21, 63, 126)]
+                               + [frame.tail(63).std()])
+
+    samples, targets = [], []
+    for end in range(126, len(x) - horizon + 1, horizon):
+        samples.append(features(x.iloc[:end]))
+        future = x.iloc[end:end + horizon].sum()
+        targets.append(future - future.mean())
+    model = make_pipeline(StandardScaler(), Ridge(alpha=10))
+    model.fit(np.vstack(samples), np.concatenate(targets))
+    return pd.Series(model.predict(features(x)), index=names)

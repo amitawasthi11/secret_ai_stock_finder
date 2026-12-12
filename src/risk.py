@@ -17,20 +17,6 @@ RISK_FREE_RATE = 0.0
 # 2. LOAD PORTFOLIO DATA
 # ==========================================
 
-portfolio = pd.read_csv(
-    RESULTS_DIR / "daily_portfolio.csv",
-    index_col=0,
-    parse_dates=True
-).sort_index()
-
-print("\nPortfolio Data:")
-print(portfolio.head())
-
-
-# ==========================================
-# 3. RISK ANALYSIS FUNCTION
-# ==========================================
-
 def calculate_risk_metrics(values):
 
     # Calculate daily percentage returns
@@ -103,53 +89,79 @@ def calculate_risk_metrics(values):
 # 4. CALCULATE STRATEGY METRICS
 # ==========================================
 
-strategy_metrics = calculate_risk_metrics(
-    portfolio["Value"]
-)
-
-benchmark_metrics = calculate_risk_metrics(
-    portfolio["SPY"]
-)
-
-
-# ==========================================
-# 5. COMPARE PERFORMANCE
-# ==========================================
-
-comparison = pd.DataFrame({
-    "AI Strategy": strategy_metrics,
-    "SPY Benchmark": benchmark_metrics
-})
-
-print("\n" + "=" * 55)
-print("PORTFOLIO RISK ANALYSIS")
-print("=" * 55)
-
-print(comparison.to_string())
+def report(values):
+    daily = values.pct_change().dropna()
+    downside = np.sqrt(np.mean(np.minimum(daily, 0)**2))
+    return dict(Ending=values.iloc[-1], Return=values.iloc[-1]/INITIAL_CAPITAL-1,
+                Volatility=daily.std()*np.sqrt(252),
+                Drawdown=(values/values.cummax().clip(lower=INITIAL_CAPITAL)-1).min(),
+                Sharpe=daily.mean()/daily.std()*np.sqrt(252) if daily.std() else np.nan,
+                Sortino=daily.mean()/downside*np.sqrt(252) if downside else np.nan,
+                WinRate=(daily>0).mean())
 
 
-# ==========================================
-# 6. CALCULATE EXCESS PERFORMANCE
-# ==========================================
+if __name__ == "__main__":
+    portfolio = pd.read_csv(
+        RESULTS_DIR / "daily_portfolio.csv",
+        index_col=0,
+        parse_dates=True
+    ).sort_index()
 
-outperformance = (
-    strategy_metrics["Total Return (%)"]
-    - benchmark_metrics["Total Return (%)"]
-)
-
-print(
-    "\nStrategy vs SPY:",
-    round(outperformance, 2),
-    "percentage points"
-)
+    print("\nPortfolio Data:")
+    print(portfolio.head())
 
 
-# ==========================================
-# 7. SAVE RESULTS
-# ==========================================
+    # ==========================================
+    # 3. RISK ANALYSIS FUNCTION
+    # ==========================================
 
-comparison.to_csv(
-    RESULTS_DIR / "risk_metrics.csv"
-)
+    strategy_metrics = calculate_risk_metrics(
+        portfolio["Value"]
+    )
 
-print("\nRisk analysis saved successfully!")
+    benchmark_metrics = calculate_risk_metrics(
+        portfolio["SPY"]
+    )
+
+
+    # ==========================================
+    # 5. COMPARE PERFORMANCE
+    # ==========================================
+
+    comparison = pd.DataFrame({
+        "AI Strategy": strategy_metrics,
+        "SPY Benchmark": benchmark_metrics
+    })
+
+    print("\n" + "=" * 55)
+    print("PORTFOLIO RISK ANALYSIS")
+    print("=" * 55)
+
+    print(comparison.to_string())
+
+
+    # ==========================================
+    # 6. CALCULATE EXCESS PERFORMANCE
+    # ==========================================
+
+    outperformance = (
+        strategy_metrics["Total Return (%)"]
+        - benchmark_metrics["Total Return (%)"]
+    )
+
+    print(
+        "\nStrategy vs SPY:",
+        round(outperformance, 2),
+        "percentage points"
+    )
+
+
+    # ==========================================
+    # 7. SAVE RESULTS
+    # ==========================================
+
+    comparison.to_csv(
+        RESULTS_DIR / "risk_metrics.csv"
+    )
+
+    print("\nRisk analysis saved successfully!")

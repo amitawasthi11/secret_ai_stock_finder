@@ -1,0 +1,48 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Stock Finder · Research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f5;color:#143444;font:15px system-ui}main,header div{width:min(1140px,94%);margin:auto}header{background:#102d3d;color:white;padding:30px 0;border-top:5px solid #36c8a7}strong{font: bold 13px monospace;color:#69e2bd;letter-spacing:2px}h1{margin:10px 0;font-size:34px}nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;align-items:center}select,input,button{font:inherit;color:inherit;border:1px solid #cbdade;border-radius:7px;background:white;padding:10px;max-width:100%}button{background:#076858;color:white;cursor:pointer}section,article{background:white;border:1px solid #d7e3e6;border-radius:12px;padding:18px;overflow:auto}section{max-height:465px;padding:0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:12px;text-align:right;border-bottom:1px solid #edf1f2}th{position:sticky;top:0;background:#deeaec;cursor:pointer}td:first-child,th:first-child{text-align:left}tr:hover{background:#effaf5}p{line-height:1.6;color:#456270}svg{width:100%;min-width:580px}footer{padding:12px 0 35px}b{color:#007967}span{color:#735bb6}
+</style>
+<header><div><strong>SECRET AI STOCK FINDER</strong><h1>Walk-forward research</h1><div id="dates"></div></div></header>
+<main><nav>Strategy <select id="pick"></select><select id="mode"><option>Portfolio value</option><option>Drawdown</option></select><b id="stats"></b><span>● SPY</span></nav>
+<article><svg id="chart" viewBox="0 0 1000 260"></svg></article>
+<nav><select id="view"><option value="metrics">Strategy comparison</option><option value="allocations">Rebalance weights</option><option value="attribution">Profit by ticker</option><option value="screen">Latest stock screen</option></select><input id="search" placeholder="Filter table"><button id="download">Export CSV</button><small id="count"></small></nav>
+<section><table id="table"></table></section>
+<footer><p id="note"></p><p>Historical simulation · $10,000 starting capital · 0.1% per dollar traded · 21-session rebalancing. SPY includes an entry fee. Results use a fixed stock universe and complete price histories, so survivorship bias is possible. The screen uses the latest close and does not drive earlier trades.</p></footer></main>
+<script>
+const D=__DATA__, $=id=>document.getElementById(id), eq=D.equity, pick=$('pick');
+for(const x of D.metrics)if(x.Strategy!='SPY')pick.add(new Option(x.Strategy,x.Strategy));
+pick.value='Inverse volatility';
+$('dates').textContent=eq[0].Date+'  –  '+eq.at(-1).Date+'    ·    '+(eq.length-1)+' trading days';
+const pct=x=>(100*x).toFixed(2)+'%', money=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'});
+function plot(){
+ const name=pick.value,dd=$('mode').selectedIndex,m=D.metrics.find(x=>x.Strategy===name);
+ $('stats').textContent='● '+name+'   '+money(m.Ending)+'   ('+pct(m.Return)+')';
+ const series=[name,'SPY'].map(k=>{let peak=10000;return eq.map(r=>{peak=Math.max(peak,r[k]);return dd?r[k]/peak-1:r[k]})});
+ const lo=Math.min(...series.flat()),hi=Math.max(...series.flat()),range=hi-lo||1;
+ let svg='';
+ for(let i=0;i<=4;i++){
+ let y=18+i*51,v=hi-range*i/4;
+ svg+='<path stroke="#d9e6e8" d="M90 '+y+'H985"/><text y="'+(y+5)+'" x="1" fill="#466277">'+(dd?pct(v):'$'+Math.round(v))+'</text>';
+ const j=Math.round(i*(eq.length-1)/4);
+ svg+='<text y="254" x="'+(68+i*217)+'" fill="#466277">'+eq[j].Date.slice(5)+'</text>';
+ }
+ series.forEach((s,k)=>svg+='<polyline stroke="'+(k?'#735bb6':'#007967')+'" stroke-width="2.8" fill="none" points="'+s.map((v,i)=>[90+895*i/(s.length-1),18+204*(hi-v)/range].join(',')).join(' ')+'"/>');
+ $('chart').innerHTML=svg
+}
+let rows,cols,key,dir;
+function render(){
+ const view=$('view').value,q=$('search').value.toLowerCase();
+ rows=D[view].filter(r=>(!['allocations','attribution'].includes(view)||r.Strategy===pick.value)&&Object.values(r).join(' ').toLowerCase().includes(q));
+ cols=Object.keys(D[view][0]);
+ if(key)rows.sort((a,b)=>dir*(typeof a[key]==='number'?a[key]-b[key]:String(a[key]).localeCompare(String(b[key]))));
+ const table=$('table');table.replaceChildren();const head=table.createTHead().insertRow();
+ cols.forEach(k=>{const th=document.createElement('th');th.textContent=k.replaceAll('_',' ')+(k===key?(dir>0?' ↑':' ↓'):'');th.onclick=()=>{dir=key===k?-dir:-1;key=k;render()};head.append(th)});
+ const body=table.createTBody();
+ rows.forEach(r=>{const tr=body.insertRow();cols.forEach(k=>{let v=r[k];tr.insertCell().textContent=v==null?'—':typeof v!='number'||k==='PCs'?v:['Ending','Fees','Gross','Net'].includes(k)?money(v):['Return','Volatility','Drawdown','WinRate','Weight'].includes(k)||k.startsWith('Return_')?pct(v):v.toFixed(4)})});
+ $('count').textContent=rows.length+' rows · click a heading to sort';
+ $('note').textContent={metrics:'Volatility is annualized. Sharpe and Sortino assume a zero risk-free rate. Drawdown is the deepest decline from a previous peak.',screen:'The combined score gives equal weight to PCA percentile and mean momentum percentile over 21, 63 and 126 sessions.',attribution:'Net profit includes trading fees. Each row sums the selected strategy’s gains and losses in one stock.',allocations:'Target weights apply at the execution close. Risk On indicates whether the market proxy is above its 200-session average.'}[view]
+}
+$('download').onclick=()=>{const quote=x=>'"'+String(x??'').replaceAll('"','""')+'"';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[cols,...rows.map(r=>cols.map(k=>r[k]))].map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv'}));a.download=$('view').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+pick.onchange=()=>{plot();render()};$('mode').onchange=plot;$('view').onchange=()=>{key=null;$('search').value='';render()};$('search').oninput=render;plot();render()
+</script></html>
