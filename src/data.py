@@ -362,3 +362,86 @@ def fetch_nifty500_metadata() -> pd.DataFrame:
             print("Download failed:", error)
 
     raise ValueError("Unable to download NIFTY 500 data.")
+
+def get_nifty500_tickers() -> list[str]:
+    """Extract and format NSE ticker symbols."""
+
+    companies = fetch_nifty500_metadata()
+
+    tickers = (
+        companies["Symbol"]
+        .dropna()
+        .str.strip()
+        .drop_duplicates()
+        .tolist()
+    )
+
+    # Add NSE suffix
+    tickers = [
+        ticker + ".NS"
+        for ticker in tickers
+    ]
+
+    return tickers
+
+def download_nifty500_prices():
+    """Download three years of NIFTY 500 prices."""
+
+    tickers = get_nifty500_tickers()
+
+    print("Total tickers:", len(tickers))
+
+    prices = download_stock_prices(
+        tickers,
+        period="3y"
+    )
+
+    print("Dataset shape:", prices.shape)
+
+    print("Missing values:", prices.isnull().sum().sum())
+
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+
+    file_path = RAW_DIR / "nifty500_prices.csv"
+
+    prices.to_csv(file_path)
+
+    print("Prices saved to:", file_path)
+
+    return prices
+
+def prepare_nifty500_returns():
+    """Clean Indian stock prices and calculate returns."""
+
+    # Load Indian stock prices
+    prices = load_prices("nifty500_prices.csv")
+
+    print("Original shape:", prices.shape)
+
+    # Check missing data
+    missing = prices.isna().sum()
+
+    print("Total missing values:", missing.sum())
+
+    print("Stocks with missing data:", (missing > 0).sum())
+
+    # Calculate logarithmic returns
+    returns = prepare_returns(prices)
+
+    if returns.empty:
+        raise ValueError("No usable returns available.")
+
+    print("Returns shape:", returns.shape)
+
+    print(
+        "Stocks removed:",
+        prices.shape[1] - returns.shape[1]
+    )
+
+    # Save Indian returns separately
+    save_returns(
+        returns,
+        filename="nifty500_returns.csv"
+    )
+
+    return returns

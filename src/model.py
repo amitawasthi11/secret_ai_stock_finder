@@ -47,3 +47,56 @@ def ridge_scores(history, names, horizon=21):
     model = make_pipeline(StandardScaler(), Ridge(alpha=10))
     model.fit(np.vstack(samples), np.concatenate(targets))
     return pd.Series(model.predict(features(x)), index=names)
+
+def analyze_market(returns):
+    """Automatically apply RMT and PCA to a market."""
+
+    from .data import split_returns
+
+    # Split historical data
+    train, test = split_returns(returns)
+
+    print("Training shape:", train.shape)
+    print("Testing shape:", test.shape)
+
+    # Random Matrix Theory
+    rmt_results, mp_upper = rmt_summary(train)
+
+    print("\nMP Upper Boundary:", round(mp_upper, 4))
+
+    print("\nTop 15 Eigenvalues:")
+    print(rmt_results.head(15).to_string(index=False))
+
+    # Automatically select components
+    n_components = int(
+        rmt_results["Above_MP"].sum()
+    )
+
+    if n_components == 0:
+        raise ValueError("No components above MP boundary.")
+
+    print("\nSelected Components:", n_components)
+
+    # Train PCA
+    weights, variance, mse = fit_pca(
+        train,
+        test,
+        n_components=n_components
+    )
+
+    # Display explained variance
+    print("\nExplained Variance:")
+
+    for i, value in enumerate(variance):
+        print(f"PC{i+1}: {value * 100:.2f}%")
+
+    print(
+        f"\nTotal Explained Variance: "
+        f"{variance.sum() * 100:.2f}%"
+    )
+
+    print("\nPCA Weights Shape:", weights.shape)
+
+    print("Reconstruction MSE:", round(mse, 4))
+
+    return weights, variance, rmt_results

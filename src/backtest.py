@@ -345,3 +345,92 @@ def experiments(returns, metadata, leaders=None):
         print(f"{returns.index[i].date()}  {pcs} PCs  |  {len(ranked)} eligible", flush=True)
     return pd.DataFrame(orders, columns=["Strategy","Signal_Date","Execution_Date","Ticker",
                                         "Weight","PCs","Risk_On","AI_Score","Ridge_Estimate"])
+
+def indian_backtest():
+
+    from src.config import BASE_DIR, INDIA_LEADERS
+    from src.portfolio_sim import simulate, CAPITAL
+    from src.risk import report
+
+    # Load Indian stock returns
+    returns = load_returns("nifty500_returns.csv")
+
+    # Load company information
+    metadata = pd.read_csv(
+        BASE_DIR / "india" / "coverage.csv",
+        index_col="Ticker"
+    )
+
+    metadata = metadata.rename(
+        columns={"Industry": "GICS Sector"}
+    )
+
+    metadata = metadata[
+        ["Security", "GICS Sector"]
+    ].dropna()
+
+    # Generate portfolios for all seven strategies
+    orders = experiments(
+        returns,
+        metadata,
+        INDIA_LEADERS
+    )
+
+    initial_capital = 100000
+
+    results = {}
+    equity = {}
+
+    for name, trades in orders.groupby("Strategy"):
+
+        daily = simulate(returns, trades)
+
+        # Calculate risk metrics before rescaling
+        metrics = report(daily["Value"])
+
+        # Convert simulation to ₹1 lakh capital
+        scale = initial_capital / CAPITAL
+
+        values = daily["Value"] * scale
+
+        equity[name] = values
+
+        results[name] = {
+            "Final Capital": values.iloc[-1],
+            "Return (%)": metrics["Return"] * 100,
+            "Volatility (%)": metrics["Volatility"] * 100,
+            "Sharpe": metrics["Sharpe"],
+            "Sortino": metrics["Sortino"],
+            "Drawdown (%)": metrics["Drawdown"] * 100,
+            "Fees": daily["Fee"].sum() * scale
+        }
+
+    # Create comparison table
+    comparison = pd.DataFrame(results).T
+
+    comparison = comparison.sort_values(
+        "Return (%)",
+        ascending=False
+    )
+
+    print("\nINDIAN STRATEGY COMPARISON")
+
+    print(comparison.round(2).to_string())
+
+    # Save results
+    comparison.to_csv(
+        RESULTS_DIR / "indian_backtest_results.csv"
+    )
+
+    pd.DataFrame(equity).to_csv(
+        RESULTS_DIR / "indian_equity_curves.csv"
+    )
+
+    orders.to_csv(
+        RESULTS_DIR / "indian_portfolios.csv",
+        index=False
+    )
+
+    print("\nIndian backtesting completed!")
+
+    return comparison

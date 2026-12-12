@@ -60,3 +60,80 @@ def rank_with_momentum(candidates, history):
         + MOMENTUM_WEIGHT * ranked["Momentum_Rank"]
     )
     return ranked.sort_values("Combined_Score", ascending=False, kind="stable")
+
+def discover_indian_ai_stocks():
+    """Discover Indian stocks with similar AI factor exposure."""
+
+    from .data import load_returns
+    from .model import analyze_market
+    from .config import INDIA_LEADERS, BASE_DIR, RESULTS_DIR
+
+    # Step 1: Load Indian returns
+    returns = load_returns("nifty500_returns.csv")
+
+    # Step 2: Apply PCA and RMT
+    weights, variance, rmt_results = analyze_market(
+        returns
+    )
+
+    # Step 3: Display reference company weights
+    print("\nIndian AI Leader Weights:")
+
+    print(weights.loc[INDIA_LEADERS])
+
+    # Step 4: Calculate AI scores
+    scores = score_stocks(
+        weights,
+        leaders=INDIA_LEADERS
+    )
+
+    print("\nTotal scored stocks:", len(scores))
+
+    # Step 5: Load Indian company metadata
+    metadata = pd.read_csv(
+        BASE_DIR / "india" / "coverage.csv",
+        index_col="Ticker"
+    )
+
+    metadata = metadata.rename(
+        columns={"Industry": "GICS Sector"}
+    )
+
+    metadata = metadata[
+        ["Security", "GICS Sector"]
+    ].dropna()
+
+    # Step 6: Remove technology companies
+    hidden_ai = filter_nontech(
+        scores,
+        metadata
+    )
+
+    # Step 7: Display results
+    print("\nTOP 30 INDIAN AI CANDIDATES:")
+
+    print(hidden_ai.head(30).to_string())
+
+    print(
+        "\nTotal hidden candidates:",
+        len(hidden_ai)
+    )
+
+    # Step 8: Industry distribution
+    print("\nIndustry Distribution:")
+
+    print(
+        hidden_ai["GICS Sector"].value_counts()
+    )
+
+    # Step 9: Save results
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    hidden_ai.to_csv(
+        RESULTS_DIR / "indian_hidden_ai_stocks.csv",
+        index_label="Ticker"
+    )
+
+    print("\nIndian AI candidates saved successfully!")
+
+    return hidden_ai
