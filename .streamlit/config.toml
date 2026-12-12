@@ -1,0 +1,44 @@
+[theme]
+showWidgetBorder = true
+baseRadius = "5px"
+buttonRadius = "5px"
+
+baseFontSize = 14
+paddingTop = "1rem"
+paddingBottom = "2rem"
+
+
+# DARK MODE
+[theme.dark]
+primaryColor = "#38BDF8"
+backgroundColor = "#0A1017"
+secondaryBackgroundColor = "#121D28"
+textColor = "#E5EDF5"
+
+borderColor = "#2B3A48"
+dataframeHeaderBackgroundColor = "#172330"
+dataframeBorderColor = "#293744"
+
+greenColor = "#34D399"
+redColor = "#F87171"
+blueColor = "#60A5FA"
+
+
+# LIGHT MODE
+[theme.light]
+primaryColor = "#0369A1"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+
+borderColor = "#DCE3EB"
+dataframeHeaderBackgroundColor = "#F1F5F9"
+dataframeBorderColor = "#E2E8F0"
+
+greenColor = "#047857"
+redColor = "#DC2626"
+blueColor = "#2563EB"
+
+
+[client]
+toolbarMode = "viewer"

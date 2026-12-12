@@ -1,6 +1,6 @@
 import sys
 import subprocess
-
+import base64
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -25,7 +25,7 @@ if __name__ == "__main__":
 # ==========================================
 
 st.set_page_config(
-    page_title="Secret AI Stock Finder",
+    page_title="AlphaMatrix | Quantitative Research",
     page_icon="📈",
     layout="wide"
 )
@@ -41,11 +41,77 @@ left, right = st.columns(
 
 with left:
 
-    st.title("Secret AI Stock Finder")
+    logo_path = BASE_DIR / "logo.png"
 
-    st.caption(
-        "Quantitative Research & Market Intelligence"
-    )
+    with open(logo_path, "rb") as image_file:
+        logo = base64.b64encode(
+            image_file.read()
+        ).decode()
+
+    st.html(f"""
+    <div style="
+        display:flex;
+        align-items:center;
+        gap:18px;
+        padding:8px 0;
+    ">
+
+        <div style="
+            width:68px;
+            height:68px;
+            background:white;
+            border-radius:14px;
+            overflow:hidden;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            flex-shrink:0;
+            box-shadow:0 4px 20px rgba(0,120,255,0.15);
+        ">
+
+            <img
+                src="data:image/png;base64,{logo}"
+                alt=""
+                style="
+                    width:270%;
+                    max-width:none;
+                    flex-shrink:0;
+                "
+            />
+
+        </div>
+
+        <div>
+
+            <div style="
+                font-size:36px;
+                font-weight:800;
+                letter-spacing:-1.5px;
+                line-height:1.15;
+            ">
+                Alpha<span style="
+                    background:linear-gradient(
+                        90deg,#1684F8,#00B4E6
+                    );
+                    -webkit-background-clip:text;
+                    -webkit-text-fill-color:transparent;
+                ">Matrix</span>
+            </div>
+
+            <div style="
+                font-size:11px;
+                font-weight:600;
+                letter-spacing:3px;
+                opacity:0.75;
+                margin-top:6px;
+            ">
+                QUANTITATIVE RESEARCH TERMINAL
+            </div>
+
+        </div>
+
+    </div>
+    """)
 
 with right:
 
