@@ -154,3 +154,12 @@ The model uses current company lists and keeps stocks with complete price histor
 These results cover one short period that was reviewed repeatedly during development. A fresh period would provide a stronger test. AlphaMatrix is a research project and does not place trades.
 
 **Data sources** · [NSE Indices](https://www.niftyindices.com/indices/equity/broad-based-indices/nifty-500) · [S&P 500 constituents](https://en.wikipedia.org/wiki/List_of_S%26P_500_companies) · [Yahoo Finance](https://finance.yahoo.com/) via [yfinance](https://github.com/ranaroussi/yfinance) and the chart endpoint
+## Daily dashboard refresh
+
+Run python -m streamlit run app.py from the project root. The dashboard uses a rolling three-year window and checks the latest completed weekday close in Mumbai or New York. The backtest and its start date can change as the window moves. The original lesson CSVs remain untouched.
+
+On the default GitHub branch enable Actions and allow workflow writes to the branch. The Refresh AlphaMatrix daily closes workflow runs at 10:37, 12:37 and 15:37 UTC for India and 20:37, 21:37 and 23:37 UTC for USA on weekdays. It commits one validated ZIP per market when needed. Each update adds binary data to Git history. For long-term deployment consider external object storage. GitHub scheduling can be delayed. Run workflow_dispatch to request a manual refresh.
+
+The app also builds missing daily snapshots on demand. Keep the app directory writable. Active sessions check for a date rollover every minute. Missing weekday closes (including exchange holidays), unavailable feeds and failed calculations hide results and retry after five minutes. Standard weekday closes are conservative on early-close and special-session days. Failed data is never filled with prior prices. Only complete stock histories qualify. A missing benchmark, missing reference stocks, fewer than 300 usable series or under 95% current price coverage block publication.
+
+Run python test_daily.py for offline regression checks. Run python -m src.daily India or python -m src.daily USA for a specific market.

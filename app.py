@@ -178,46 +178,49 @@ page = st.segmented_control(
 # 3. LOAD MARKET DATA
 # ==========================================
 
-if market == "India":
+from src.daily import MARKETS, snapshot, target
+from threadpoolctl import threadpool_limits
 
-    equity_file = (
-        RESULTS_DIR / "indian_benchmark_comparison.csv"
-    )
-
-    stocks_file = (
-        RESULTS_DIR / "indian_hidden_ai_stocks.csv"
-    )
-
-    benchmark = "NIFTY 50"
-    currency = "₹"
-    capital = 100000
-
-else:
-
-    equity_file = BASE_DIR / "research" / "equity.csv"
-
-    stocks_file = (
-        RESULTS_DIR / "hidden_ai_stocks_new.csv"
-    )
-
-    benchmark = "SPY"
-    currency = "$"
-    capital = 10000
+_, _, _, benchmark, capital = MARKETS[market]
+currency = "₹" if market == "India" else "$"
 
 
-if not equity_file.exists() or not stocks_file.exists():
+@st.cache_data(max_entries=4, show_spinner=False)
+def load_session(exchange, session):
+    with threadpool_limits(limits=1):
+        return snapshot(exchange, session)
 
-    st.error("Required data files are missing.")
+
+session = target(market)
+
+
+@st.fragment(run_every="60s")
+def watch_close(displayed_session):
+    if target(market) != displayed_session:
+        st.rerun()
+
+
+try:
+    with st.spinner("Checking the latest close and preparing seven strategies…"):
+        equity, stocks, prices = load_session(market, session)
+except Exception:
+    import logging
+    logging.exception("Daily market update failed for %s", market)
+    st.warning(f"No verified {market} close for {session.date()}. The exchange may be closed "
+               "or prices may be delayed. Results are hidden. Retrying in five minutes.")
+    @st.fragment(run_every="300s")
+    def retry():
+        if st.session_state.get("retry_started"):
+            st.session_state.retry_started = False
+            st.rerun()
+        st.session_state.retry_started = True
+    retry()
     st.stop()
 
-
-equity = pd.read_csv(
-    equity_file,
-    index_col=0,
-    parse_dates=True
-).sort_index()
-
-stocks = pd.read_csv(stocks_file)
+st.session_state.retry_started = False
+watch_close(session)
+st.caption(f"{market} · Daily adjusted prices through {session.date()} · "
+           f"Simulation starts {equity.index[0].date()} · Rolling three-year input window")
 
 # ==========================================
 # 4. STRATEGY SELECTION
@@ -410,21 +413,6 @@ elif page == "Stock Discovery":
             )
         )
 
-        # Load historical prices
-        if market == "India":
-
-            price_file = RAW_DIR / "nifty500_prices.csv"
-
-        else:
-
-            price_file = RAW_DIR / "sp500_prices_new.csv"
-
-        prices = pd.read_csv(
-            price_file,
-            index_col=0,
-            parse_dates=True
-        ).sort_index()
-
         if selected_stock not in prices.columns:
             st.warning("Price history unavailable.")
             st.stop()
@@ -558,6 +546,10 @@ elif page == "Stock Discovery":
                             + pd.Timedelta(days=1)
                         ).date()
                     )
+
+                if ohlc.empty or ohlc.index[-1].date() != session.date():
+                    ohlc = pd.DataFrame()
+                    st.warning("Latest candle unavailable. Showing verified closing prices.")
 
             except Exception as error:
                 st.warning(f"Download failed: {error}")

@@ -1,0 +1,41 @@
+name: Refresh AlphaMatrix daily closes
+on:
+  workflow_dispatch:
+    inputs:
+      market:
+        type: choice
+        options: [India, USA]
+        required: true
+  schedule:
+    - cron: "37 10,12,15 * * 1-5"
+    - cron: "37 20,21,23 * * 1-5"
+permissions:
+  contents: write
+concurrency:
+  group: daily-market-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MARKET: ${{ inputs.market || (github.event.schedule == '37 10,12,15 * * 1-5' && 'India' || 'USA') }}
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m src.daily "$MARKET"
+      - shell: bash
+        run: |
+          set -euo pipefail
+          git add -- "daily-$MARKET.zip"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh $MARKET daily close"
+          git push
